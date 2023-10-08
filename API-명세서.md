@@ -208,7 +208,7 @@ URI Variables
 URI Parameters
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|page|number|false|1|내 예매 페이지네이션 페이지 번호입니다. 미기재시 1페이지입니다.|
+|pageNum|number|false|1|내 예매 페이지네이션 페이지 번호입니다. 미기재시 1페이지입니다.|
 |startDate|date|false|-|조회할 예매일의 시작일 입니다. 미기재시 최초 예매일부터 조회합니다.|
 
 
@@ -228,11 +228,20 @@ Request Example
 
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|reservation|array|true|-|조회된 예매내역입니다.|
-|- reservationId|number|false|-|예매 id입니다.|
-|- reservationDate|date|false|-|예매한 일자입니다.|
-|- status|string|false|`ok`, `done`, `canceled`|예매 상태입니다. 예매 완료는 ok, 관람 완료는 done, 예매 취소는 canceled를 리턴합니다|
-
+|reservations|array|true|-|조회된 예매내역입니다.|
+|- reservation|object|false|-|예매관련 정보입니다.|
+|-- id|number|false|-|예매 id입니다.|
+|-- date|date|false|-|예매한 일자입니다.|
+|-- status|string|false|`ok`, `done`, `canceled`|예매 상태입니다. 예매 완료는 ok, 관람 완료는 done, 예매 취소는 canceled를 리턴합니다|
+|- product|object|false|-|예매한 공연에 대한 정보입니다.|
+|-- id|number|false|-|공연의 아이디입니다.|
+|-- name|string|false|-|공연의 이름입니다.|
+|-- sequence|number|false|-|공연의 회차입니다.|
+|-- date|date|false|-|공연 일자입니다.|
+|-- time|time|false|-|공연 시작 시간입니다.|
+|-- concertHall|string|false|-|공연장 이름입니다.|
+|pageNum|number|true|1|현재 페이지 번호입니다.|
+|isLast|bool|true|true|마지막 페이지 여부입니다.|
 
 
 Response Example
@@ -242,21 +251,204 @@ Response Example
     "responseMessage": "ok",
     "reservations":[
         {
-            "reservationId": "reservationId",
-            "reservationDate": "2023-10-1",
-            "status": "ok",
-            "concertId": "concertId",
-            "concertName": "드림씨어터 live in korea 2023",
-            "concertRound": "1",
-            "concertDate":"2023-11-1",
-            "concertTime": "18:00",
-            "concertHall": "올림픽공원 우리금융아트홀"
+            "reservation":{
+                "id": "reservationId",
+                "date": "2023-10-1",
+                "status": "ok"
+            },
+            "product":{
+                "id": "concertId",
+                "name": "드림씨어터 live in korea 2023",
+                "sequence": "1",
+                "date":"2023-11-1",
+                "time": "18:00",
+                "concertHall": "올림픽공원 우리금융아트홀"
+            }
         }
+    ],
+    "pageNum": 1,
+    "isLast": true
+}
+```
+- - -
+
+<br>
+
+예매 취소  
+--- 
+### API Info
+|method|path|content-type|
+|---|---|---|
+|DELETE|/me/reservations/{reservationId}|application/json|
+
+- - -
+
+### Request Info  
+URI Variables  
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|reservationId|number|true|-|취소할 예매의 id입니다.|
+
+URI Parameters
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+HTTP Body
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+Request Example
+```text
+/me/reservations/1
+```
+
+- - -
+
+### Response Info
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+Response Example
+```json
+{
+    "responseCode": 200,
+    "responseMessage": "ok"
+}
+```
+- - -
+
+<br>
+
+예매 기본 정보 조회  
+--- 
+### API Info
+|method|path|content-type|
+|---|---|---|
+|GET|/products/{productId}/reservations|application/json|
+
+- - -
+
+### Request Info  
+URI Variables  
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|productId|number|true|-|공연의 id입니다.|
+
+URI Parameters
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+HTTP Body
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+Request Example
+```text
+/products/1/reservations
+```
+
+- - -
+
+### Response Info
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|rounds|array|true|-|회차별 공연정보입니다.|
+|- sequence|number|false|-|공연의 회차입니다.|
+|- date|date|false|-|공연일자입니다.|
+|- time|time|false|-|공연 시작 시간입니다.|
+|- seats|array|false|-|예매 가능 좌석 등급 정보입니다.|
+|-- id|number|false|-|좌석 등급 id입니다.|
+|-- name|string|false|-|좌석 등급명입니다.|
+|-- remain|number|false|-|잔여 좌석입니다.|
+
+Response Example
+```json
+{
+    "responseCode": 200,
+    "responseMessage": "ok",
+    "rounds":[
+        "sequence":1,
+        "date":"2023-11-11",
+        "time":"18:00",
+        "seats":[
+            {
+                "id":1,
+                "name":"R석",
+                "remain":30
+            }
+        ]
     ]
 }
 ```
 - - -
 
 <br>
+
+예매 스텝1  
+--- 
+### API Info
+|method|path|content-type|
+|---|---|---|
+|POST|/products/{productId}/reservations/step1|application/json|
+
+- - -
+
+### Request Info  
+URI Variables  
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|productId|number|true|-|공연의 id입니다.|
+
+URI Parameters
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+HTTP Body
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|sequence|number|true|-|공연의 회차입니다.|
+|seat|number|true|-|좌석의 등급 아이디입니다.|
+
+Request Example
+```json
+{
+    "sequence": 1,
+    "seat": 1
+}
+```
+
+- - -
+
+### Response Info
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+Response Example
+```json
+{
+    "responseCode": 200,
+    "responseMessage": "ok"
+}
+```
+- - -
+
+<br>
+
+
+
+
 
 # 작성중
