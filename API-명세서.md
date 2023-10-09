@@ -329,7 +329,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/reservations/{productId}|application/x-www-form-urlencoded|
+|GET|/reservations/products/{productId}|application/x-www-form-urlencoded|
 
 - - -
 
@@ -400,7 +400,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/reservations/{productId}/{sequence}?parameters|x-www-form-urlencoded|
+|GET|/reservations/products{productId}/sequences/{sequence}?parameters|x-www-form-urlencoded|
 
 - - -
 
@@ -465,7 +465,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|POST|/reservations/{productId}/{sequence}|application/json|
+|POST|/reservations/products{productId}/sequences/{sequence}|application/json|
 
 - - -
 
