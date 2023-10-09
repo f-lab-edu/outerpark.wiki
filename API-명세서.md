@@ -137,7 +137,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/me|application/json|
+|GET|/me|x-www-form-urlencoded|
 
 - - -
 
@@ -194,7 +194,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/me/reservations|application/json|
+|GET|/me/reservations?parameters|x-www-form-urlencoded|
 
 - - -
 
@@ -329,7 +329,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/products/{productId}/reservations|application/json|
+|GET|/reservations/{productId}|application/x-www-form-urlencoded|
 
 - - -
 
@@ -352,7 +352,7 @@ HTTP Body
 
 Request Example
 ```text
-/products/1/reservations
+/reservations/1
 ```
 
 - - -
@@ -375,17 +375,19 @@ Response Example
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "rounds":[
-        "sequence":1,
-        "date":"2023-11-11",
-        "time":"18:00",
-        "seats":[
-            {
-                "id":1,
-                "name":"R석",
-                "remain":30
-            }
-        ]
+    "rounds": [
+        {
+            "sequence": 1,
+            "date": "2023-11-11",
+            "time": "18:00",
+            "seats": [
+                {
+                    "id": 1,
+                    "name": "R석",
+                    "remain": 30
+                }
+            ]
+        }
     ]
 }
 ```
@@ -398,7 +400,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|POST|/products/{productId}/reservations/step1|application/json|
+|GET|/reservations/{productId}/{sequence}?parameters|x-www-form-urlencoded|
 
 - - -
 
@@ -408,6 +410,72 @@ URI Variables
 |field name|type|required|default|description|
 |---|---|---|---|---|
 |productId|number|true|-|공연의 id입니다.|
+|sequence|number|true|-|공연의 회차입니다.|
+
+URI Parameters
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|seatType|number|true|-|좌석의 등급 아이디입니다.|
+
+
+HTTP Body
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|-|-|-|-|-|
+
+
+Request Example
+```text
+/reservations/1/1?seatType=1
+```
+
+- - -
+
+### Response Info
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|place|object|true|-|공연 장소에 대한 정보입니다.|
+|- id|number|true|-|공연장의 id입니다.|
+|- name|string|true|-|공연장의 이름입니다.|
+|availableSeats|array|true|선택한 등급의 좌석중 선택이 가능한 좌석입니다.|
+
+Response Example
+```json
+{
+    "responseCode": 200,
+    "responseMessage": "ok",
+    "place": {
+        "id": 1,
+        "name": "올림픽공원 우리금융아트홀"
+    },
+    "availableSeats": [
+        "a1",
+        "a2",
+        "a3"
+    ]
+}
+```
+- - -
+
+<br>
+
+예매 스텝2  
+--- 
+### API Info
+|method|path|content-type|
+|---|---|---|
+|POST|/reservations/{productId}/{sequence}|application/json|
+
+- - -
+
+### Request Info  
+URI Variables  
+
+|field name|type|required|default|description|
+|---|---|---|---|---|
+|productId|number|true|-|공연의 id입니다.|
+|sequence|number|true|-|공연의 회차입니다.|
 
 URI Parameters
 |field name|type|required|default|description|
@@ -417,14 +485,17 @@ URI Parameters
 HTTP Body
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|sequence|number|true|-|공연의 회차입니다.|
-|seat|number|true|-|좌석의 등급 아이디입니다.|
+|seats|array|true|-|선택한 좌석 문자열 리스트입니다.|
 
 Request Example
 ```json
 {
-    "sequence": 1,
-    "seat": 1
+    "seats": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+    ]
 }
 ```
 
@@ -434,21 +505,66 @@ Request Example
 
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|-|-|-|-|-|
+|product|object|true|-|공연 및 좌석 정보입니다.|
+|- id|number|true|-|공연 id입니다.|
+|- sequence|number|true|-|공연 회차입니다.|
+|- date|date|true|-|공연 일자입니다.|
+|- time|time|true|-|공연 시간입니다.|
+|- place|object|true|-|공연 장소 정보입니다.|
+|-- id|number|true|-|공연 장소 id입니다.|
+|-- name|string|true|-|공연 장소 이름입니다.|
+|- seats|array|true|-|예매 좌석 정보입니다.|
+|-- id|string|true|-|좌석 아이디입니다.|
+|-- grade|string|true|-|좌석 등급입니다.|
+|-- price|number|true|-|좌석 가격입니다.|
+|reservation|object|true|-|예매 관련 정보입니다.|
+|- id|number|true|-|예매 아이디입니다.|
+|- price|number|true|-|예매 가격입니다. 예매한 모든 좌석의 가격의 합입니다.|
 
 Response Example
 ```json
 {
     "responseCode": 200,
-    "responseMessage": "ok"
+    "responseMessage": "ok",
+    "product": {
+        "id": 1,
+        "name": "드림씨어터 live in korea 2023",
+        "sequence": 1,
+        "date": "2023-11-11",
+        "time": "18:00",
+        "place": {
+            "id": 1,
+            "name": "올림픽공원 우리금융아트홀"
+        },
+        "seats": [
+            {
+                "id": "a1",
+                "grade": "R석",
+                "price": 100000
+            },
+            {
+                "id": "a2",
+                "grade": "R석",
+                "price": 100000
+            },
+            {
+                "id": "a3",
+                "grade": "R석",
+                "price": 100000
+            },
+            {
+                "id": "a4",
+                "grade": "R석",
+                "price": 100000
+            }
+        ]
+    },
+    "reservation":{
+        "id":1,
+        "price": 400000
+    }
 }
 ```
 - - -
 
 <br>
-
-
-
-
-
-# 작성중
