@@ -236,7 +236,7 @@ Request Example
 |- product|object|false|-|예매한 공연에 대한 정보입니다.|
 |-- id|number|false|-|공연의 아이디입니다.|
 |-- name|string|false|-|공연의 이름입니다.|
-|-- sequence|number|false|-|공연의 회차입니다.|
+|-- rounds|number|false|-|공연의 회차입니다.|
 |-- date|date|false|-|공연 일자입니다.|
 |-- time|time|false|-|공연 시작 시간입니다.|
 |-- concertHall|string|false|-|공연장 이름입니다.|
@@ -259,7 +259,7 @@ Response Example
             "product":{
                 "id": "concertId",
                 "name": "드림씨어터 live in korea 2023",
-                "sequence": "1",
+                "rounds": "1",
                 "date":"2023-11-1",
                 "time": "18:00",
                 "concertHall": "올림픽공원 우리금융아트홀"
@@ -329,7 +329,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/reservations/products/{productId}|application/x-www-form-urlencoded|
+|GET|/products/{productId}/rounds|application/x-www-form-urlencoded|
 
 - - -
 
@@ -352,7 +352,7 @@ HTTP Body
 
 Request Example
 ```text
-/reservations/1
+/products/1/rounds
 ```
 
 - - -
@@ -362,7 +362,7 @@ Request Example
 |field name|type|required|default|description|
 |---|---|---|---|---|
 |rounds|array|true|-|회차별 공연정보입니다.|
-|- sequence|number|false|-|공연의 회차입니다.|
+|- roundId|number|false|-|공연의 회차입니다.|
 |- date|date|false|-|공연일자입니다.|
 |- time|time|false|-|공연 시작 시간입니다.|
 |- seats|array|false|-|예매 가능 좌석 등급 정보입니다.|
@@ -377,7 +377,7 @@ Response Example
     "responseMessage": "ok",
     "rounds": [
         {
-            "sequence": 1,
+            "roundId": 1,
             "date": "2023-11-11",
             "time": "18:00",
             "seats": [
@@ -400,7 +400,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|GET|/reservations/products{productId}/sequences/{sequence}?parameters|x-www-form-urlencoded|
+|GET|/products/{productId}/rounds/{roundId}?parameters|x-www-form-urlencoded|
 
 - - -
 
@@ -410,7 +410,7 @@ URI Variables
 |field name|type|required|default|description|
 |---|---|---|---|---|
 |productId|number|true|-|공연의 id입니다.|
-|sequence|number|true|-|공연의 회차입니다.|
+|roundId|number|true|-|공연의 회차입니다.|
 
 URI Parameters
 |field name|type|required|default|description|
@@ -426,7 +426,7 @@ HTTP Body
 
 Request Example
 ```text
-/reservations/1/1?seatType=1
+/products/1/rounds/1?seatType=1
 ```
 
 - - -
@@ -465,7 +465,7 @@ Response Example
 ### API Info
 |method|path|content-type|
 |---|---|---|
-|POST|/reservations/products{productId}/sequences/{sequence}|application/json|
+|POST|/products/{productId}/rounds/{roundId}|application/json|
 
 - - -
 
@@ -475,7 +475,7 @@ URI Variables
 |field name|type|required|default|description|
 |---|---|---|---|---|
 |productId|number|true|-|공연의 id입니다.|
-|sequence|number|true|-|공연의 회차입니다.|
+|roundId|number|true|-|공연의 회차입니다.|
 
 URI Parameters
 |field name|type|required|default|description|
@@ -507,7 +507,7 @@ Request Example
 |---|---|---|---|---|
 |product|object|true|-|공연 및 좌석 정보입니다.|
 |- id|number|true|-|공연 id입니다.|
-|- sequence|number|true|-|공연 회차입니다.|
+|- roundId|number|true|-|공연 회차입니다.|
 |- date|date|true|-|공연 일자입니다.|
 |- time|time|true|-|공연 시간입니다.|
 |- place|object|true|-|공연 장소 정보입니다.|
@@ -529,7 +529,7 @@ Response Example
     "product": {
         "id": 1,
         "name": "드림씨어터 live in korea 2023",
-        "sequence": 1,
+        "roundId": 1,
         "date": "2023-11-11",
         "time": "18:00",
         "place": {
