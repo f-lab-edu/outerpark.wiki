@@ -1,3 +1,4 @@
+```SQL
 CREATE DATABASE outerpark DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE outerpark;
 
@@ -89,3 +90,4 @@ CREATE TABLE TICKETS
     price           DECIMAL COMMENT '티켓 가격',
     PRIMARY KEY (id)
 );
+```
