@@ -324,7 +324,7 @@ Response Example
 
 <br>
 
-예매 기본 정보 조회  
+예매 스텝1  
 --- 
 ### API Info
 |method|path|content-type|
@@ -395,7 +395,7 @@ Response Example
 
 <br>
 
-예매 스텝1  
+예매 스텝2  
 --- 
 ### API Info
 |method|path|content-type|
@@ -435,9 +435,6 @@ Request Example
 
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|place|object|true|-|공연 장소에 대한 정보입니다.|
-|- id|number|true|-|공연장의 id입니다.|
-|- name|string|true|-|공연장의 이름입니다.|
 |availableSeats|array|true|선택한 등급의 좌석중 선택이 가능한 좌석입니다.|
 
 Response Example
@@ -445,10 +442,6 @@ Response Example
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "place": {
-        "id": 1,
-        "name": "올림픽공원 우리금융아트홀"
-    },
     "availableSeats": [
         "a1",
         "a2",
@@ -460,7 +453,7 @@ Response Example
 
 <br>
 
-예매 스텝2  
+예매 스텝3  
 --- 
 ### API Info
 |method|path|content-type|
