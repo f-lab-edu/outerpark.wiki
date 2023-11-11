@@ -22,7 +22,7 @@ CREATE TABLE MEMBERS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -34,7 +34,7 @@ CREATE TABLE HALL
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -48,7 +48,7 @@ CREATE TABLE PRODUCTS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -61,7 +61,7 @@ CREATE TABLE GRADES
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -73,7 +73,7 @@ CREATE TABLE ROUNDS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -85,7 +85,7 @@ CREATE TABLE SEATS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -101,7 +101,7 @@ CREATE TABLE ROUND_SEATS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -119,7 +119,7 @@ CREATE TABLE TICKETS
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT '수정자',
+    modified_at INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 ```
