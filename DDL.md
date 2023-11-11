@@ -43,7 +43,7 @@ CREATE TABLE PRODUCTS
     id           INT AUTO_INCREMENT,
     hall_id      INT COMMENT '공연장 id',
     name         VARCHAR(30) COMMENT '공연명',
-    'describe'   TEXT COMMENT '공연 상세',
+    `describe`   TEXT COMMENT '공연 상세',
     running_time INT COMMENT '공연 러닝타임',
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
