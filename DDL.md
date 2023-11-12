@@ -18,7 +18,7 @@ CREATE TABLE MEMBERS
     password VARCHAR(100) COMMENT '비밀번호',
     name     VARCHAR(30) COMMENT '회원 이름',
     nickname VARCHAR(20) COMMENT '회원 닉네임',
-    phone    INT COMMENT '회원 연락처',
+    phone    VARCHAR(15) COMMENT '회원 연락처',
     created_date DATETIME COMMENT '생성일',
     created_at INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
