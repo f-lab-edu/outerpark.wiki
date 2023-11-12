@@ -20,9 +20,9 @@ CREATE TABLE MEMBERS
     nickname VARCHAR(20) COMMENT '회원 닉네임',
     phone    VARCHAR(15) COMMENT '회원 연락처',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -32,9 +32,9 @@ CREATE TABLE HALL
     name    VARCHAR(30) COMMENT '공연장 이름',
     address VARCHAR(100) COMMENT '공연장 주소',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -46,9 +46,9 @@ CREATE TABLE PRODUCTS
     `describe`   TEXT COMMENT '공연 상세',
     running_time INT COMMENT '공연 러닝타임',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -59,9 +59,9 @@ CREATE TABLE GRADES
     name       VARCHAR(5) COMMENT '등급명',
     price      DECIMAL COMMENT '등급 가격',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -71,9 +71,9 @@ CREATE TABLE ROUNDS
     product_id INT COMMENT '공연 id',
     date_time  DATETIME COMMENT '공연 일자, 시간',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -83,9 +83,9 @@ CREATE TABLE SEATS
     hall_id INT COMMENT '공연장 id',
     name    VARCHAR(5) COMMENT '좌석명',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -99,9 +99,9 @@ CREATE TABLE ROUND_SEATS
     status    ENUM ('enable', 'pending', 'reserved') COMMENT '좌석 예약 상태(예약가능, 예약중, 예약완료)',
     expire    DATETIME COMMENT '락 만료시간',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 
@@ -117,9 +117,9 @@ CREATE TABLE TICKETS
     grade_name      VARCHAR(5) COMMENT '등급명',
     price           DECIMAL COMMENT '티켓 가격',
     created_date DATETIME COMMENT '생성일',
-    created_at INT COMMENT '생성자',
+    created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
-    modified_at INT COMMENT '수정자',
+    modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
 ```
