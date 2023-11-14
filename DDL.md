@@ -122,4 +122,56 @@ CREATE TABLE TICKETS
     modified_by INT COMMENT '수정자',
     PRIMARY KEY (id)
 );
+
+INSERT INTO HALL(id, name, address, created_date, created_by, modified_date, modified_by)
+VALUES (1, '올림픽공원 우리금융아트홀', '서울특별시 송파구 오륜동 올림픽로 424', NOW(), 0, NOW(), 0);
+
+INSERT INTO HALL(id, name, address, created_date, created_by, modified_date, modified_by)
+VALUES (2, '잠실종합운동장 올림픽주경기장', '서울특별시 송파구 올림픽로 25', NOW(), 0, NOW(), 0);
+
+INSERT INTO SEATS (hall_id, name, created_date, created_by, modified_date, modified_by)
+VALUES
+    (1, 'a1', NOW(), 0, NOW(), 0),
+    (1, 'a2', NOW(), 0, NOW(), 0),
+    (1, 'a3', NOW(), 0, NOW(), 0),
+    (1, 'a4', NOW(), 0, NOW(), 0),
+    (1, 'a5', NOW(), 0, NOW(), 0),
+    (1, 'a6', NOW(), 0, NOW(), 0),
+    (1, 'a7', NOW(), 0, NOW(), 0),
+    (1, 'a8', NOW(), 0, NOW(), 0),
+    (1, 'a9', NOW(), 0, NOW(), 0),
+    (1, 'a10', NOW(), 0, NOW(), 0),
+    (1, 'b1', NOW(), 0, NOW(), 0),
+    (1, 'b2', NOW(), 0, NOW(), 0),
+    (1, 'b3', NOW(), 0, NOW(), 0),
+    (1, 'b4', NOW(), 0, NOW(), 0),
+    (1, 'b5', NOW(), 0, NOW(), 0),
+    (1, 'b6', NOW(), 0, NOW(), 0),
+    (1, 'b7', NOW(), 0, NOW(), 0),
+    (1, 'b8', NOW(), 0, NOW(), 0),
+    (1, 'b9', NOW(), 0, NOW(), 0),
+    (1, 'b10', NOW(), 0, NOW(), 0);
+
+INSERT INTO SEATS (hall_id, name, created_date, created_by, modified_date, modified_by)
+VALUES
+    (2, 'a1', NOW(), 0, NOW(), 0),
+    (2, 'a2', NOW(), 0, NOW(), 0),
+    (2, 'a3', NOW(), 0, NOW(), 0),
+    (2, 'a4', NOW(), 0, NOW(), 0),
+    (2, 'a5', NOW(), 0, NOW(), 0),
+    (2, 'a6', NOW(), 0, NOW(), 0),
+    (2, 'a7', NOW(), 0, NOW(), 0),
+    (2, 'a8', NOW(), 0, NOW(), 0),
+    (2, 'a9', NOW(), 0, NOW(), 0),
+    (2, 'a10', NOW(), 0, NOW(), 0),
+    (2, 'b1', NOW(), 0, NOW(), 0),
+    (2, 'b2', NOW(), 0, NOW(), 0),
+    (2, 'b3', NOW(), 0, NOW(), 0),
+    (2, 'b4', NOW(), 0, NOW(), 0),
+    (2, 'b5', NOW(), 0, NOW(), 0),
+    (2, 'b6', NOW(), 0, NOW(), 0),
+    (2, 'b7', NOW(), 0, NOW(), 0),
+    (2, 'b8', NOW(), 0, NOW(), 0),
+    (2, 'b9', NOW(), 0, NOW(), 0),
+    (2, 'b10', NOW(), 0, NOW(), 0);
 ```
