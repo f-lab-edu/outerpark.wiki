@@ -123,6 +123,7 @@ CREATE TABLE TICKETS
     PRIMARY KEY (id)
 );
 
+#테스트를 위한 공연장과 좌석 생성 임시 DML
 INSERT INTO HALL(id, name, address, created_date, created_by, modified_date, modified_by)
 VALUES (1, '올림픽공원 우리금융아트홀', '서울특별시 송파구 오륜동 올림픽로 424', NOW(), 0, NOW(), 0);
 
