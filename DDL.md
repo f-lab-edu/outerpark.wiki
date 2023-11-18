@@ -175,4 +175,37 @@ VALUES
     (2, 'b8', NOW(), 0, NOW(), 0),
     (2, 'b9', NOW(), 0, NOW(), 0),
     (2, 'b10', NOW(), 0, NOW(), 0);
+
+#테스트를 위해 미리 공연정보를 넣는 DML
+insert into PRODUCTS (id, hall_id, name, `describe`, running_time, created_date, created_by, modified_date, modified_by)
+values (1, 1, '드림씨어터 Live in Korea 2023', '드림씨어터 내한공연', 120, NOW(), 0, NOW(), 0);
+
+insert into GRADES(product_id, name, price, created_date, created_by, modified_date, modified_by)
+values (1, 'R석', 150000.0, NOW(), 0, NOW(), 0);
+insert into GRADES(product_id, name, price, created_date, created_by, modified_date, modified_by)
+values (1, 'S석', 100000.0, NOW(), 0, NOW(), 0);
+
+insert into ROUNDS(product_id, date_time, created_date, created_by, modified_date, modified_by)
+values (1, '2023-11-11 18:00:00', NOW(), 0, NOW(), 0);
+insert into ROUNDS(product_id, date_time, created_date, created_by, modified_date, modified_by)
+values (1, '2023-11-12 18:00:00', NOW(), 0, NOW(), 0);
+
+insert into ROUND_SEATS(member_id, grade_id, round_id, seat_id, status, expire, created_date, created_by, modified_date,
+                        modified_by)
+select null,
+       g.id as gid,
+       r.id as rid,
+       s.id as sid,
+       'enable',
+       null,
+       NOW(),
+       0,
+       NOW(),
+       0
+from PRODUCTS p
+         join GRADES g on g.product_id = p.id
+         join ROUNDS r on r.product_id = p.id
+         join HALL h on h.id = p.hall_id
+         join SEATS s on s.hall_id = h.id and IF(s.name like 'a%', 1, 2) = g.id
+order by r.id, g.id, s.id;
 ```
