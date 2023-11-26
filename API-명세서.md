@@ -5,13 +5,15 @@
 |field name|type|required|description|
 |---|---|---|---|
 |responseCode|number|true|응답코드입니다.|
-|responseMessage|string|true|응답메시지입니다.|  
+|responseMessage|string|true|응답메시지입니다.|
+|result|object|false|응답 데이터입니다.|  
 
 Response Example
 ```json
 {
     "responseCode": 200,
-    "responseMessage": "ok"
+    "responseMessage": "ok",
+    "result": {}
 }
 ```
 ---
@@ -100,7 +102,7 @@ HTTP Body
 |password|string|true|-|로그인 패스워드입니다.|
 |name|string|true|-|사용자 이름입니다.|
 |nickname|string|true|-|사용자 닉네임입니다.|
-|phone|number|true|-|숫자로만 이루어진 회원의 전화번호입니다.|
+|phone|string|true|-|숫자로만 이루어진 회원의 전화번호입니다.|
 
 Request Example
 ```json
@@ -179,10 +181,12 @@ Response Example
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "email": "test@email.com",
-    "name": "name",
-    "nickname": "nickname",
-    "phone": "01012341234"
+    "result":{
+        "email": "test@email.com",
+        "name": "name",
+        "nickname": "nickname",
+        "phone": "01012341234"
+    }
 }
 ```
 - - -
@@ -249,7 +253,7 @@ Response Example
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "reservations":[
+    "result":[
         {
             "reservation":{
                 "id": "reservationId",
@@ -361,7 +365,7 @@ Request Example
 
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|rounds|array|true|-|회차별 공연정보입니다.|
+|result|array|true|-|회차별 공연정보입니다.|
 |- roundId|number|false|-|공연의 회차입니다.|
 |- date|date|false|-|공연일자입니다.|
 |- time|time|false|-|공연 시작 시간입니다.|
@@ -375,7 +379,7 @@ Response Example
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "rounds": [
+    "result": [
         {
             "roundId": 1,
             "date": "2023-11-11",
@@ -435,17 +439,24 @@ Request Example
 
 |field name|type|required|default|description|
 |---|---|---|---|---|
-|availableSeats|array|true|선택한 등급의 좌석중 선택이 가능한 좌석입니다.|
+|result|array|true|선택한 등급의 좌석중 선택이 가능한 좌석입니다.|
+|id|number|true|좌석의 id입니다.|
+|seatName|string|true|좌석의 이름입니다.|
 
 Response Example
 ```json
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "availableSeats": [
-        "a1",
-        "a2",
-        "a3"
+    "result": [
+        {
+            "id": 1,
+            "seatName": "a1"
+        },
+        {
+            "id": 2,
+            "seatName": "a2"
+        },
     ]
 }
 ```
@@ -510,16 +521,13 @@ Request Example
 |-- id|string|true|-|좌석 아이디입니다.|
 |-- grade|string|true|-|좌석 등급입니다.|
 |-- price|number|true|-|좌석 가격입니다.|
-|reservation|object|true|-|예매 관련 정보입니다.|
-|- id|number|true|-|예매 아이디입니다.|
-|- price|number|true|-|예매 가격입니다. 예매한 모든 좌석의 가격의 합입니다.|
 
 Response Example
 ```json
 {
     "responseCode": 200,
     "responseMessage": "ok",
-    "product": {
+    "result": {
         "id": 1,
         "name": "드림씨어터 live in korea 2023",
         "roundId": 1,
@@ -551,10 +559,6 @@ Response Example
                 "price": 100000
             }
         ]
-    },
-    "reservation":{
-        "id":1,
-        "price": 400000
     }
 }
 ```
