@@ -102,6 +102,7 @@ CREATE TABLE ROUND_SEATS
     created_by INT COMMENT '생성자',
     modified_date DATETIME COMMENT '수정일',
     modified_by INT COMMENT '수정자',
+    pending_id VARCHAR(36) COMMENT '예약번호',
     PRIMARY KEY (id)
 );
 
